@@ -2,12 +2,16 @@ package org.yarkin;
 
 public class GameController
 {
+    private static final long RAIN_DURATION_MS = 10000;
+
     private final MusicManager musicManager;
+    private final ConsoleManager consoleManager;
 
 
     public GameController()
     {
         this.musicManager = new MusicManager();
+        this.consoleManager = new ConsoleManager();
     }
 
     public void loadStartingScreen()
@@ -18,13 +22,6 @@ public class GameController
 
     public void startGame()
     {
-        try
-        {
-            Thread.sleep(10000);
-        }
-        catch (InterruptedException e)
-        {
-            throw new RuntimeException(e);
-        }
+        consoleManager.playDigitalRain(RAIN_DURATION_MS);
     }
 }
