@@ -1,6 +1,7 @@
 package org.yarkin;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
@@ -89,9 +90,16 @@ public class ConsoleManager
                     }
                 }
             }
-            catch (Exception ignored)
+            catch (IOException e)
             {
-                // fall back to defaults
+                // `sh`/`stty` is not available (e.g. IDE console): the default size is a valid fallback
+                System.err.println("Could not detect terminal size, using "
+                        + DEFAULT_WIDTH + "x" + DEFAULT_HEIGHT + ": " + e.getMessage());
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Interrupted while detecting terminal size", e);
             }
         }
         return new int[]{DEFAULT_WIDTH, DEFAULT_HEIGHT};
